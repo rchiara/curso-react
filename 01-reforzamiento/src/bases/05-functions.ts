@@ -2,28 +2,57 @@ function greet(name: string): string {
     return `Hola ${name}`;
 }
 
-const greet2 = (name: string): string => {
-    return `Hola ${name}`;
-}
+const greet2 = (name: string): string => `Hola ${name}`;
 
 const message = greet("Goku");
 const message2 = greet2("Goku");
 console.log(message, message2);
 
-function getUser() {
+interface User {
+    uid: string;
+    username: string;
+}
+
+function getUser(): User {
     return {
         uid: 'ABC-123',
         username: 'El_Papi23'
     }
 }
 
-const getUser2 = () => {
-    return {
-        uid: 'ABC-123',
-        username: 'El_Papi23'
-    }
-}
+const getUser2 = () =>
+({
+    uid: 'ABC-123',
+    username: 'El_Papi23'
+});
+
 const user = getUser();
 const user2 = getUser2();
 console.log(user);
 console.log(user2);
+
+
+
+const myNumbers: number[] = [1, 2, 3, 4, 5];
+
+// myNumbers.forEach(function (value) {
+//     console.log({ value });
+// });
+
+function funcionMia(value: number) {
+    console.log(value)
+}
+
+// myNumbers.forEach((value) => {
+//     console.log(value)
+// }
+// );
+// myNumbers.forEach(funcionMia);
+
+// myNumbers.forEach(
+//     (value, index, arr) => {
+//         console.log(value, index, arr);
+//     }
+
+// );
+myNumbers.forEach(console.log);
