@@ -1,9 +1,22 @@
+import { useState } from "react";
+
 interface Props {
   name: string;
   quantity?: number;
 }
 
-export const ItemCounter = ({ name, quantity }: Props) => {
+export const ItemCounter = ({ name, quantity = 1 }: Props) => {
+  const [count, setCount] = useState(quantity);
+
+  const handleAdd = () => {
+    setCount(count + 1);
+  };
+
+  const handleSubtrack = () => {
+    if (count === 1) return;
+    setCount(count - 1);
+  };
+
   const handleClick = () => {
     console.log(`Click en ${name}`);
   };
@@ -28,12 +41,12 @@ export const ItemCounter = ({ name, quantity }: Props) => {
         onMouseEnter={() => {
           console.log(`Mouse enter ${name}`);
         }}
-        onClick={handleClick}
+        onClick={handleAdd}
       >
         +1
       </button>
-      <span> {quantity}</span>
-      <button>-1</button>
+      <span> {count}</span>
+      <button onClick={handleSubtrack}>-1</button>
     </section>
   );
 };
